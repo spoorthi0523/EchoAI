@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoAI - Voice Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ambient aurora backdrop -->
+    <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="grain"></span>
+    </div>
+
+    <div class="app">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-glyph">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                        <path d="M12 2a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4Z" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M5 11a7 7 0 0 0 14 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Echo<b>AI</b></span>
+            </div>
+            <div class="status-chip">
+                <span class="status-dot on"></span>
+                Azure AI Speech &middot; Online
+            </div>
+        </header>
+
+        <p class="intro">Two channels, one voice engine — turn speech into text, or type a line and hear it come alive.</p>
+
+        <main class="stage">
+
+            <!-- LISTEN -->
+            <section class="panel">
+                <div class="panel-top">
+                    <span class="eyebrow">Listen</span>
+                    <h2>Speech <span class="to">becomes</span> text</h2>
+                </div>
+
+                <div class="orb-zone">
+                    <div class="orb-halo" id="orbHalo">
+                        <span class="ring ring-1"></span>
+                        <span class="ring ring-2"></span>
+                        <span class="ring ring-3"></span>
+                        <button id="startBtn" class="orb">
+                            <span class="orb-core" id="micDot">
+                                <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                                    <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+                                    <path d="M5 11a7 7 0 0 0 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                    <button id="stopBtn" class="stop-pill" disabled>
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                        Stop
+                    </button>
+                </div>
+
+                <div class="transcript-card">
+                    <span class="transcript-label">Transcript</span>
+                    <p id="transcript">Awaiting input_</p>
+                </div>
+            </section>
+
+            <!-- SPEAK -->
+            <section class="panel">
+                <div class="panel-top">
+                    <span class="eyebrow">Speak</span>
+                    <h2>Text <span class="to">becomes</span> speech</h2>
+                </div>
+
+                <label class="field-label" for="voiceSelect">Voice</label>
+                <div class="select-shell">
+                    <select id="voiceSelect" class="voice-select">
+                        <optgroup label="United States">
+                            <option value="en-US-AriaNeural">Aria — US, Female</option>
+                            <option value="en-US-GuyNeural">Guy — US, Male</option>
+                        </optgroup>
+                        <optgroup label="United Kingdom">
+                            <option value="en-GB-SoniaNeural">Sonia — UK, Female</option>
+                            <option value="en-GB-RyanNeural">Ryan — UK, Male</option>
+                        </optgroup>
+                        <optgroup label="Australia">
+                            <option value="en-AU-NatashaNeural">Natasha — AU, Female</option>
+                            <option value="en-AU-WilliamNeural">William — AU, Male</option>
+                        </optgroup>
+                        <optgroup label="India">
+                            <option value="en-IN-NeerjaNeural">Neerja — IN, Female</option>
+                            <option value="en-IN-PrabhatNeural">Prabhat — IN, Male</option>
+                        </optgroup>
+                        <optgroup label="Ireland">
+                            <option value="en-IE-EmilyNeural">Emily — IE, Female</option>
+                        </optgroup>
+                    </select>
+                    <svg class="select-caret" viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+
+                <textarea id="ttsInput" class="text-field" placeholder="Type the line you want spoken..."></textarea>
+
+                <div class="speak-row">
+                    <button id="speakBtn" class="speak-btn">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        Speak
+                    </button>
+                    <div class="wave" id="eq" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="foot">Built with Node.js + Express &nbsp;·&nbsp; Powered by Azure AI Speech</footer>
+    </div>
+
+    <script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+    <script src="app.js"></script>
+</body>
+</html>
