@@ -381,6 +381,11 @@ body {
     color: var(--muted);
     pointer-events: none;
 }
+.voice-select option,
+.voice-select optgroup {
+    background: #ffffff;
+    color: #14162a;
+}
 
 /* ---------- Text field ---------- */
 .text-field {
